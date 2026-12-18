@@ -3,21 +3,29 @@
 
 (defn is-even? [n]
   (if (= n 0)
-    __
-    (___ (is-even? (dec n)))))
+    true
+    (not (is-even? (dec n)))))
 
 (defn is-even-bigint? [n]
   (loop [n   n
          acc true]
     (if (= n 0)
-      __
+      acc
       (recur (dec n) (not acc)))))
 
 (defn recursive-reverse [coll]
-  __)
+  (loop [coll coll
+         reversed '()]
+    (if (empty? coll)
+      reversed
+      (recur (rest coll) (cons (first coll) reversed)))))
 
 (defn factorial [n]
-  __)
+  (loop [n n
+         res 1]
+    (if (= n 0)
+      res
+      (recur (dec n ) (* n res)))))
 
 (meditations
   "Recursion ends with a base case"
@@ -35,10 +43,10 @@
   "Yet it becomes more difficult the more steps you take"
   (= '(6 5 4 3 2) (recursive-reverse [2 3 4 5 6]))
 
-  "Simple things may appear simple"
+  "Simple things may appear simple."
   (= 1 (factorial 1))
 
-  "They may require other simple steps"
+  "They may require other simple steps."
   (= 2 (factorial 2))
 
   "Sometimes a slightly bigger step is necessary"
